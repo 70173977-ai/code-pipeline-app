@@ -1,10 +1,1141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <title>Code Pipeline App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier KINETIC — Digital Product & Creative Studio</title>
+
+  <!-- Load Inter font from Google Fonts for clean modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configure Tailwind theme tokens and custom font family -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle visual polish & animation helpers */
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Smooth card image zoom inside showcase cards */
+    .showcase-card:hover .showcase-image {
+      transform: scale(1.04);
+    }
+  </style>
 </head>
-<body>
-  <h1>Hello from Code Pipeline!</h1>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+
+  <!-- ========================================================= -->
+  <!-- STICKY NAVIGATION BAR WITH MOBILE MENU TOGGLE             -->
+  <!-- ========================================================= -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/90 glass-nav border-b border-slate-200/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition-colors">
+            <!-- Inline SVG Brand Mark -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </span>
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+            Atelier <span class="text-indigo-600">KINETIC</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Services</a>
+          <a href="#work" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Showcase</a>
+          <a href="#testimonials" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Testimonials</a>
+          <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden md:flex items-center gap-3">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-sm transition-all"
+          >
+            Start a Project
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:text-indigo-600 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          <!-- Hamburger Icon -->
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Close Icon -->
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 bg-white">
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">
+          Services
+        </a>
+        <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">
+          Showcase
+        </a>
+        <a href="#testimonials" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">
+          Testimonials
+        </a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 transition-colors">
+          Contact
+        </a>
+        <div class="pt-2">
+          <a
+            href="#contact"
+            class="mobile-nav-link w-full inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors"
+          >
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- HERO SECTION WITH CALL-TO-ACTION BUTTONS                  -->
+    <!-- ========================================================= -->
+    <section class="relative overflow-hidden bg-white pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 border-b border-slate-200/70">
+      <!-- Subtle decorative background radial gradient -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[440px] rounded-full bg-gradient-to-tr from-indigo-100/70 via-purple-50/50 to-sky-100/70 blur-3xl"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              <span>Accepting Q1 / Q2 Product & Brand Commissions</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+              We craft <span class="text-indigo-600">bold digital products</span> &amp; iconic brand systems.
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Atelier KINETIC partners with ambitious founders and modern teams to design high-converting web experiences, scalable design systems, and memorable brand identities from concept to launch.
+            </p>
+
+            <!-- Hero CTA Buttons -->
+            <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+              <a
+                href="#work"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-soft transition-all"
+              >
+                <span>Explore Showcase</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all"
+              >
+                <span>Book a Discovery Call</span>
+              </a>
+            </div>
+
+            <!-- Studio Proof Metrics -->
+            <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900">98%</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Client Retention</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900">65+</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Products Shipped</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900">14</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Design Awards</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl bg-slate-900 p-3 sm:p-4 shadow-2xl border border-slate-800">
+              <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-slate-800">
+                <img
+                  src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=80"
+                  alt="Creative designer working on modern interface layouts in a bright studio"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/4f46e5/ffffff?text=Atelier+KINETIC+Studio';"
+                />
+              </div>
+
+              <!-- Floating Status Summary Bar -->
+              <div class="mt-3 sm:mt-4 flex items-center justify-between gap-3 px-2 py-1 text-slate-300 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="font-medium text-white">Design System v4.2</span>
+                </div>
+                <span class="text-slate-400">UI · Web · Brand</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FEATURES / SERVICES GRID                                  -->
+    <!-- ========================================================= -->
+    <section id="services" class="py-20 sm:py-24 lg:py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mx-auto text-center mb-14 sm:mb-16">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-indigo-600">Capabilities</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            End-to-end craft for modern brands
+          </h2>
+          <p class="mt-4 text-base text-slate-600 leading-relaxed">
+            Every engagement blends strategic clarity, refined visual craft, and reliable engineering execution.
+          </p>
+        </div>
+
+        <!-- 6-Card Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Service 1 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Product &amp; UI/UX Design</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Intuitive web and mobile interfaces grounded in user research, interactive prototyping, and measurable conversion goals.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Brand Identity Systems</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Distinctive visual identities, typography hierarchies, color systems, and comprehensive guidelines built to scale effortlessly.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Creative Front-End Engineering</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Responsive, accessible, and fast front-end architecture crafted with clean semantic markup and fluid micro-interactions.
+            </p>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Design Systems &amp; Tokens</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Reusable component libraries, design tokens, and clear documentation that align product and engineering teams.
+            </p>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Motion &amp; Launch Campaigns</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Editorial launch pages, interactive product stories, and motion direction that elevate key releases.
+            </p>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-indigo-200 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">UX Audits &amp; Optimization</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Targeted usability diagnostics, friction reduction, and performance tuning to unlock stronger engagement.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE PORTFOLIO / SHOWCASE FILTER                   -->
+    <!-- ========================================================= -->
+    <section id="work" class="py-20 sm:py-24 lg:py-28 bg-white border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filter Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-indigo-600">Selected Work</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Featured Studio Showcase
+            </h2>
+            <p class="mt-3 text-base text-slate-600 max-w-xl">
+              Filter projects by discipline to explore how we solve product, brand, and web challenges.
+            </p>
+          </div>
+
+          <!-- Filter Buttons Container -->
+          <div id="filter-buttons" role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all"
+            >
+              All Work
+            </button>
+            <button
+              type="button"
+              data-filter="product"
+              aria-pressed="false"
+              class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all"
+            >
+              Product &amp; UI
+            </button>
+            <button
+              type="button"
+              data-filter="brand"
+              aria-pressed="false"
+              class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all"
+            >
+              Brand Identity
+            </button>
+            <button
+              type="button"
+              data-filter="web"
+              aria-pressed="false"
+              class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all"
+            >
+              Web Platforms
+            </button>
+          </div>
+        </div>
+
+        <!-- Portfolio Grid (Populated and filtered cleanly via JS) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+        <!-- Empty Filter Fallback State -->
+        <div id="portfolio-empty" class="hidden text-center py-12 px-4 rounded-2xl bg-slate-50 border border-slate-200 mt-6">
+          <p class="text-slate-600 font-medium">No projects matched this filter.</p>
+          <button
+            type="button"
+            id="reset-filter-btn"
+            class="mt-4 inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors"
+          >
+            Show All Work
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TESTIMONIALS SECTION                                      -->
+    <!-- ========================================================= -->
+    <section id="testimonials" class="py-20 sm:py-24 lg:py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 sm:mb-16">
+          <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-indigo-600">Client Voices</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            Trusted by founders &amp; product leaders
+          </h2>
+          <p class="mt-4 text-base text-slate-600">
+            Long-term partnerships built on clear communication, thoughtful craft, and measurable outcomes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Testimonial 1 -->
+          <figure class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              </div>
+              <blockquote class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                “Atelier KINETIC overhauled our core dashboard and onboarding flow in six weeks. Trial-to-paid conversion jumped 34% within the first month after launch.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80"
+                alt="Portrait of Hannah Lin"
+                class="w-11 h-11 rounded-full object-cover bg-slate-200"
+                onerror="this.onerror=null;this.src='https://placehold.co/88x88/e0e7ff/4338ca?text=HL';"
+              />
+              <div>
+                <p class="text-sm font-bold text-slate-900">Hannah Lin</p>
+                <p class="text-xs text-slate-500">VP of Product, MetricFlow</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 2 -->
+          <figure class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              </div>
+              <blockquote class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                “Rarely do you find a studio that treats visual restraint and engineering polish with equal care. Our new brand identity feels timeless yet unmistakable.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+                alt="Portrait of Marcus Vance"
+                class="w-11 h-11 rounded-full object-cover bg-slate-200"
+                onerror="this.onerror=null;this.src='https://placehold.co/88x88/e0e7ff/4338ca?text=MV';"
+              />
+              <div>
+                <p class="text-sm font-bold text-slate-900">Marcus Vance</p>
+                <p class="text-xs text-slate-500">Co-Founder, Northstar Audio</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 3 -->
+          <figure class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              </div>
+              <blockquote class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                “From discovery workshops to final handoff, their design system gave four engineering squads a single source of truth without slowing anyone down.”
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
+                alt="Portrait of Nadia Patel"
+                class="w-11 h-11 rounded-full object-cover bg-slate-200"
+                onerror="this.onerror=null;this.src='https://placehold.co/88x88/e0e7ff/4338ca?text=NP';"
+              />
+              <div>
+                <p class="text-sm font-bold text-slate-900">Nadia Patel</p>
+                <p class="text-xs text-slate-500">Head of Design, Kestrel Cloud</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONTACT FORM WITH VALIDATION & SUBMISSION FEEDBACK        -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-20 sm:py-24 lg:py-28 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <!-- Contact Left Info -->
+          <div class="lg:col-span-5">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-indigo-600">Get in Touch</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Let’s build something remarkable
+            </h2>
+            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+              Tell us about your timeline, goals, and what you’re looking to create. We reply to every inquiry within one business day.
+            </p>
+
+            <div class="mt-8 space-y-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Studio Email</p>
+                  <p class="text-sm text-slate-600">hello@atelierkinetic.studio</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Studios</p>
+                  <p class="text-sm text-slate-600">Lahore · London · Remote Worldwide</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Right Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-card">
+              <!-- Feedback Alert Box (Success or Validation Summary) -->
+              <div
+                id="form-feedback"
+                role="status"
+                aria-live="polite"
+                class="hidden mb-6 p-4 rounded-xl border text-sm font-medium"
+              ></div>
+
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="full-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Full Name <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="full-name"
+                      name="fullName"
+                      type="text"
+                      placeholder="Alex Morgan"
+                      autocomplete="name"
+                      class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                    />
+                    <p id="error-full-name" class="mt-1.5 text-xs font-medium text-rose-600 hidden"></p>
+                  </div>
+
+                  <!-- Email Address -->
+                  <div>
+                    <label for="email-address" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Work Email <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                      id="email-address"
+                      name="email"
+                      type="email"
+                      placeholder="alex@company.com"
+                      autocomplete="email"
+                      class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                    />
+                    <p id="error-email-address" class="mt-1.5 text-xs font-medium text-rose-600 hidden"></p>
+                  </div>
+                </div>
+
+                <!-- Project Scope / Topic -->
+                <div>
+                  <label for="project-scope" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Project Scope <span class="text-rose-600">*</span>
+                  </label>
+                  <select
+                    id="project-scope"
+                    name="scope"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                  >
+                    <option value="">Select a service...</option>
+                    <option value="Product & UI/UX Design">Product &amp; UI/UX Design</option>
+                    <option value="Brand Identity System">Brand Identity System</option>
+                    <option value="Web Platform & Front-End">Web Platform &amp; Front-End</option>
+                    <option value="Design System & Audit">Design System &amp; UX Audit</option>
+                  </select>
+                  <p id="error-project-scope" class="mt-1.5 text-xs font-medium text-rose-600 hidden"></p>
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="project-message" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Project Details <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea
+                    id="project-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Share your goals, target launch window, and any helpful context..."
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors resize-y"
+                  ></textarea>
+                  <p id="error-project-message" class="mt-1.5 text-xs font-medium text-rose-600 hidden"></p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <p class="text-xs text-slate-500">
+                    Your details stay private and are never shared with third parties.
+                  </p>
+                  <button
+                    type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 shadow-sm transition-all cursor-pointer"
+                  >
+                    <span>Send Inquiry</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- CLEAN FOOTER                                              -->
+  <!-- ========================================================= -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/90">
+        <!-- Brand Summary -->
+        <div class="lg:col-span-5">
+          <a href="#" class="inline-flex items-center gap-2.5 text-white">
+            <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <span class="text-lg font-bold tracking-tight">Atelier <span class="text-indigo-400">KINETIC</span></span>
+          </a>
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+            Independent creative and product engineering studio crafting thoughtful software interfaces, design systems, and brand worlds.
+          </p>
+        </div>
+
+        <!-- Studio Links -->
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Studio</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#work" class="hover:text-white transition-colors">Showcase</a></li>
+            <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Social & Connect -->
+        <div class="lg:col-span-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">Connect</h3>
+          <p class="text-sm text-slate-400 mb-4">
+            Available for select product design sprints and brand partnerships.
+          </p>
+          <div class="flex items-center gap-3">
+            <a
+              href="#contact"
+              aria-label="Follow on X"
+              class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a
+              href="#work"
+              aria-label="View Dribbble Portfolio"
+              class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18" />
+              </svg>
+            </a>
+            <a
+              href="#contact"
+              aria-label="Send an Email"
+              class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 hover:text-white flex items-center justify-center transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="copyright-year">2026</span> Atelier KINETIC. All rights reserved.</p>
+        <p>Crafted with precision, accessibility, and care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: NAVIGATION, SHOWCASE FILTER & FORM VALIDATION   -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. PORTFOLIO SHOWCASE DATA & FILTERING LOGIC
+      // ---------------------------------------------------------
+      const PROJECTS = [
+        {
+          id: 'pulse-analytics',
+          title: 'Pulse Revenue Workspace',
+          category: 'product',
+          categoryLabel: 'Product & UI',
+          summary: 'Real-time cohort analytics, forecasting views, and keyboard-first workflows for B2B finance teams.',
+          metric: '+34% trial conversion',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/eef2ff/4338ca?text=Pulse+Workspace',
+        },
+        {
+          id: 'solis-roasters',
+          title: 'Solis Specialty Roasters',
+          category: 'brand',
+          categoryLabel: 'Brand Identity',
+          summary: 'Tactile packaging system, custom logotype, and origin story typography for an artisanal coffee roastery.',
+          metric: '2.4x retail sell-through',
+          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/fef3c7/92400e?text=Solis+Roasters',
+        },
+        {
+          id: 'verve-commerce',
+          title: 'Verve Architectural Lighting',
+          category: 'web',
+          categoryLabel: 'Web Platforms',
+          summary: 'High-speed editorial storefront and interactive fixture configurator built for architects and interior studios.',
+          metric: '99 Lighthouse performance',
+          image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/e0e7ff/3730a3?text=Verve+Lighting',
+        },
+        {
+          id: 'kinetix-ui',
+          title: 'Kinetix Design System',
+          category: 'product',
+          categoryLabel: 'Product & UI',
+          summary: 'Accessible token architecture and multi-brand component kit powering 18 internal and customer apps.',
+          metric: '45+ documented components',
+          image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/ede9fe/5b21b6?text=Kinetix+System',
+        },
+        {
+          id: 'monolith-press',
+          title: 'Monolith Design Press',
+          category: 'brand',
+          categoryLabel: 'Brand Identity',
+          summary: 'Editorial grid system, custom cover templates, and print monograph identity for an independent publisher.',
+          metric: '12k first-print editions',
+          image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/f1f5f9/0f172a?text=Monolith+Press',
+        },
+        {
+          id: 'harbor-booking',
+          title: 'Harbor Retreat Booking',
+          category: 'web',
+          categoryLabel: 'Web Platforms',
+          summary: 'Streamlined seasonal reservation platform with live availability calendars and calm visual storytelling.',
+          metric: '-28% booking drop-off',
+          image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80',
+          fallback: 'https://placehold.co/800x520/e0f2fe/0369a1?text=Harbor+Retreat',
+        },
+      ];
+
+      const portfolioGrid = document.getElementById('portfolio-grid');
+      const portfolioEmpty = document.getElementById('portfolio-empty');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+      /**
+       * Escapes HTML special characters to prevent markup injection when rendering text.
+       */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Renders filtered showcase cards into the portfolio grid.
+       */
+      function renderProjects(filterKey) {
+        if (!portfolioGrid) return;
+
+        try {
+          const normalizedFilter = (filterKey || 'all').toLowerCase();
+          const filtered =
+            normalizedFilter === 'all'
+              ? PROJECTS
+              : PROJECTS.filter((item) => item.category === normalizedFilter);
+
+          if (filtered.length === 0) {
+            portfolioGrid.innerHTML = '';
+            portfolioEmpty?.classList.remove('hidden');
+            return;
+          }
+
+          portfolioEmpty?.classList.add('hidden');
+
+          portfolioGrid.innerHTML = filtered
+            .map(
+              (project) => `
+              <article class="showcase-card animate-fade-up group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 hover:border-indigo-200 hover:shadow-soft transition-all flex flex-col">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200">
+                  <img
+                    src="${escapeHtml(project.image)}"
+                    alt="${escapeHtml(project.title)}"
+                    loading="lazy"
+                    class="showcase-image w-full h-full object-cover transition-transform duration-500"
+                    onerror="this.onerror=null;this.src='${escapeHtml(project.fallback)}';"
+                  />
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
+                        ${escapeHtml(project.categoryLabel)}
+                      </span>
+                      <span class="text-xs font-medium text-slate-500">
+                        ${escapeHtml(project.metric)}
+                      </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                      ${escapeHtml(project.title)}
+                    </h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                      ${escapeHtml(project.summary)}
+                    </p>
+                  </div>
+                  <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                    <a
+                      href="#contact"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+                    >
+                      <span>Request Case Study</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+        } catch (err) {
+          console.error('Error rendering portfolio items:', err);
+        }
+      }
+
+      /**
+       * Updates active visual state and ARIA attributes on filter buttons.
+       */
+      function setActiveFilter(selectedKey) {
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.dataset.filter === selectedKey;
+          btn.setAttribute('aria-pressed', String(isSelected));
+
+          if (isSelected) {
+            btn.className =
+              'filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer';
+          } else {
+            btn.className =
+              'filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer';
+          }
+        });
+
+        renderProjects(selectedKey);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveFilter(btn.dataset.filter || 'all');
+        });
+      });
+
+      resetFilterBtn?.addEventListener('click', () => {
+        setActiveFilter('all');
+      });
+
+      // Initial showcase render
+      setActiveFilter('all');
+
+      // ---------------------------------------------------------
+      // 2. STICKY NAVBAR SHADOW & MOBILE MENU TOGGLE
+      // ---------------------------------------------------------
+      const navbar = document.getElementById('navbar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
+
+      function toggleMobileMenu(forceState) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const nextOpen = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+        mobileMenu.classList.toggle('hidden', !nextOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+        iconHamburger?.classList.toggle('hidden', nextOpen);
+        iconClose?.classList.toggle('hidden', !nextOpen);
+      }
+
+      mobileMenuBtn?.addEventListener('click', () => toggleMobileMenu());
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      window.addEventListener('scroll', () => {
+        if (!navbar) return;
+        if (window.scrollY > 8) {
+          navbar.classList.add('shadow-md');
+        } else {
+          navbar.classList.remove('shadow-md');
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 3. CONTACT FORM VALIDATION & SUBMISSION FEEDBACK
+      // ---------------------------------------------------------
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      const fields = {
+        fullName: {
+          input: document.getElementById('full-name'),
+          errorEl: document.getElementById('error-full-name'),
+        },
+        email: {
+          input: document.getElementById('email-address'),
+          errorEl: document.getElementById('error-email-address'),
+        },
+        scope: {
+          input: document.getElementById('project-scope'),
+          errorEl: document.getElementById('error-project-scope'),
+        },
+        message: {
+          input: document.getElementById('project-message'),
+          errorEl: document.getElementById('error-project-message'),
+        },
+      };
+
+      function setFieldError(fieldKey, message) {
+        const entry = fields[fieldKey];
+        if (!entry || !entry.input || !entry.errorEl) return;
+
+        if (message) {
+          entry.errorEl.textContent = message;
+          entry.errorEl.classList.remove('hidden');
+          entry.input.classList.remove('border-slate-300', 'focus:border-indigo-500', 'focus:ring-indigo-500');
+          entry.input.classList.add('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500');
+          entry.input.setAttribute('aria-invalid', 'true');
+        } else {
+          entry.errorEl.textContent = '';
+          entry.errorEl.classList.add('hidden');
+          entry.input.classList.remove('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500');
+          entry.input.classList.add('border-slate-300', 'focus:border-indigo-500', 'focus:ring-indigo-500');
+          entry.input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function showFormBanner(type, message) {
+        if (!formFeedback) return;
+        formFeedback.classList.remove(
+          'hidden',
+          'bg-emerald-50',
+          'border-emerald-200',
+          'text-emerald-800',
+          'bg-rose-50',
+          'border-rose-200',
+          'text-rose-800'
+        );
+
+        if (type === 'success') {
+          formFeedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        } else {
+          formFeedback.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        }
+
+        formFeedback.textContent = message;
+      }
+
+      function validateForm() {
+        let isValid = true;
+        let firstInvalidInput = null;
+
+        const nameVal = (fields.fullName.input?.value || '').trim();
+        const emailVal = (fields.email.input?.value || '').trim();
+        const scopeVal = (fields.scope.input?.value || '').trim();
+        const messageVal = (fields.message.input?.value || '').trim();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (nameVal.length < 2) {
+          setFieldError('fullName', 'Please enter your full name (at least 2 characters).');
+          isValid = false;
+          if (!firstInvalidInput) firstInvalidInput = fields.fullName.input;
+        } else {
+          setFieldError('fullName', '');
+        }
+
+        if (!emailVal || !emailPattern.test(emailVal)) {
+          setFieldError('email', 'Please enter a valid email address (e.g., name@company.com).');
+          isValid = false;
+          if (!firstInvalidInput) firstInvalidInput = fields.email.input;
+        } else {
+          setFieldError('email', '');
+        }
+
+        if (!scopeVal) {
+          setFieldError('scope', 'Please choose a project scope.');
+          isValid = false;
+          if (!firstInvalidInput) firstInvalidInput = fields.scope.input;
+        } else {
+          setFieldError('scope', '');
+        }
+
+        if (messageVal.length < 15) {
+          setFieldError('message', 'Please provide at least 15 characters about your project.');
+          isValid = false;
+          if (!firstInvalidInput) firstInvalidInput = fields.message.input;
+        } else {
+          setFieldError('message', '');
+        }
+
+        if (!isValid && firstInvalidInput) {
+          firstInvalidInput.focus();
+        }
+
+        return isValid;
+      }
+
+      // Clear individual field errors as the user types or changes values
+      Object.entries(fields).forEach(([key, entry]) => {
+        entry.input?.addEventListener('input', () => {
+          setFieldError(key, '');
+        });
+        entry.input?.addEventListener('change', () => {
+          setFieldError(key, '');
+        });
+      });
+
+      contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        try {
+          if (!validateForm()) {
+            showFormBanner('error', 'Please check the highlighted fields above before submitting.');
+            return;
+          }
+
+          const submittedName = (fields.fullName.input?.value || '').trim();
+          const submittedScope = (fields.scope.input?.value || '').trim();
+
+          showFormBanner(
+            'success',
+            `Thank you, ${submittedName}! Your ${submittedScope} inquiry has been received. Our studio team will get back to you within 24 hours.`
+          );
+
+          contactForm.reset();
+        } catch (err) {
+          console.error('Submission error:', err);
+          showFormBanner('error', 'Something unexpected went wrong while submitting. Please try again.');
+        }
+      });
+
+      // Keep copyright year current dynamically
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
 </body>
 </html>
